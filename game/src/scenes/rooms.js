@@ -455,7 +455,7 @@
       label: 'Dial ' + (d.idx + 1) + ' — klik untuk memutar',
       visible: function (G) { return !G.flags.vaultOpen; },
       onClick: function (G) {
-        G.dials[d.idx] = (G.dials[d.idx] + 1) % 10;
+        G.dials[d.idx] = (G.dials[d.idx] + 1) % 13;
         AudioSys.dialTick();
         G.say('Wren', 'Dial ' + (d.idx + 1) + ' berbunyi klik: ' + G.dials.join(' — ') + '.');
       }
@@ -571,14 +571,14 @@
           g.lineWidth = 3;
           g.stroke();
           g.fillStyle = '#f5eeda';
-          g.font = 'bold 34px Georgia, serif';
+          g.font = G.dials[d.idx] >= 10 ? 'bold 28px Georgia, serif' : 'bold 34px Georgia, serif';
           g.textAlign = 'center';
           g.textBaseline = 'middle';
           g.fillText(String(G.dials[d.idx]), cx, cy + 2);
           g.textBaseline = 'alphabetic';
         });
         // Handle / lock wheel.
-        var correct = G.dials[0] === 3 && G.dials[1] === 7 && G.dials[2] === 12 % 10;
+        var correct = G.dials[0] === 3 && G.dials[1] === 7 && G.dials[2] === 12;
         drawGear(g, VAULT_CX, VAULT_CY + 84, 46, 8, correct ? t * 0.4 : 0, correct ? '#e8b64c' : '#7d8a99', '#1a222c');
         g.fillStyle = correct ? '#f5d76e' : '#f5eeda';
         g.font = 'bold 15px Georgia, serif';
@@ -619,7 +619,7 @@
         label: 'Roda pembuka brankas',
         visible: function (G) { return !G.flags.vaultOpen; },
         onClick: function (G) {
-          if (G.dials[0] === 3 && G.dials[1] === 7 && G.dials[2] === 2) {
+          if (G.dials[0] === 3 && G.dials[1] === 7 && G.dials[2] === 12) {
             G.flags.vaultOpen = true;
             AudioSys.vaultOpen();
             G.say('Narasi', 'KRAK... brankas terbuka! Di dalamnya: Roda Gigi Emas dan Kaleng Minyak.');
