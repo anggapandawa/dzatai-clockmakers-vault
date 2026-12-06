@@ -1,0 +1,199 @@
+/* The Clockmaker's Vault — dark, elegant brass-on-midnight theme.
+   The canvas paints the whole 1280x720 scene; these rules only frame it:
+   a dialogue bar on top, an inventory strip at the bottom, a small room
+   label and a mute button. Everything fits without scrolling. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #060a12;
+  height: 100%;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #f5eeda;
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #0d1b2a;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+}
+
+#game {
+  display: block;
+  width: 1280px;
+  height: 720px;
+}
+
+/* ---------- overlays ---------- */
+
+.overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: rgba(8, 14, 24, 0.82);
+  border-top: 1px solid rgba(201, 162, 39, 0.45);
+  border-bottom: 1px solid rgba(201, 162, 39, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.overlay.top {
+  top: 0;
+  min-height: 84px;
+  padding: 12px 120px 12px 24px;
+  border-top: none;
+}
+
+.overlay.bottom {
+  bottom: 0;
+  min-height: 84px;
+  padding: 8px 24px 8px 24px;
+  border-bottom: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ---------- dialogue ---------- */
+
+#dialog {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+#dialog.visible {
+  visibility: visible;
+  opacity: 1;
+}
+
+#dialog .speaker {
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e8b64c;
+  margin-bottom: 4px;
+}
+
+#dialog .dialog-text {
+  font-size: 19px;
+  line-height: 1.35;
+  font-style: italic;
+  color: #f5eeda;
+}
+
+/* ---------- room label + mute ---------- */
+
+.room-label {
+  position: absolute;
+  top: 96px;
+  left: 16px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e8b64c;
+  background: rgba(8, 14, 24, 0.75);
+  border: 1px solid rgba(201, 162, 39, 0.5);
+  border-radius: 4px;
+  padding: 5px 10px;
+  pointer-events: none;
+}
+
+#mute-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  line-height: 1;
+  color: #e8b64c;
+  background: rgba(8, 14, 24, 0.8);
+  border: 1px solid rgba(201, 162, 39, 0.6);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+#mute-btn:hover {
+  background: rgba(201, 162, 39, 0.25);
+}
+
+#mute-btn.muted {
+  color: #7d8a99;
+  text-decoration: line-through;
+}
+
+/* ---------- inventory ---------- */
+
+.inv-title {
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e8b64c;
+  white-space: nowrap;
+}
+
+.inv-slots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-height: 64px;
+}
+
+.inv-empty {
+  font-size: 15px;
+  font-style: italic;
+  color: rgba(245, 238, 218, 0.6);
+}
+
+.inv-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 76px;
+  padding: 3px 2px 2px;
+  background: rgba(201, 162, 39, 0.08);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.inv-slot:hover {
+  background: rgba(201, 162, 39, 0.2);
+}
+
+.inv-slot.selected {
+  border: 2px solid #e8b64c;
+  background: rgba(232, 182, 76, 0.28);
+  box-shadow: 0 0 12px rgba(232, 182, 76, 0.55);
+}
+
+.inv-slot canvas {
+  width: 48px;
+  height: 48px;
+}
+
+.inv-label {
+  font-size: 11px;
+  line-height: 1.15;
+  text-align: center;
+  color: #f5eeda;
+  white-space: normal;
+}
+
+.inv-hint {
+  font-size: 12px;
+  font-style: italic;
+  color: rgba(245, 238, 218, 0.55);
+  max-width: 220px;
+  text-align: right;
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockmaker's Vault — DzatAi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+
+    <!-- Dialogue / narration overlay (top) -->
+    <div id="dialog" class="overlay top">
+      <div id="dialog-speaker" class="speaker">Otto</div>
+      <div id="dialog-text" class="dialog-text">Jam Besar berhenti tengah malam.</div>
+    </div>
+
+    <!-- Room label (top-left) and mute (top-right) -->
+    <div id="room-label" class="room-label">Ruang Kerja</div>
+    <button id="mute-btn" type="button" title="Suara hidup/mati" aria-label="Suara hidup atau mati">♪</button>
+
+    <!-- Inventory strip (bottom) -->
+    <div id="inventory-bar" class="overlay bottom">
+      <div class="inv-title">Inventaris</div>
+      <div id="inventory" class="inv-slots"></div>
+      <div class="inv-hint">Klik item untuk memilih, lalu klik benda di ruangan untuk menggunakannya.</div>
+    </div>
+  </div>
+
+  <!-- Classic scripts on purpose: the game must also run from file:// -->
+  <script src="src/systems/audio.js"></script>
+  <script src="src/systems/inventory.js"></script>
+  <script src="src/scenes/rooms.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
