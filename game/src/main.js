@@ -208,7 +208,7 @@
     g.font = '20px Georgia, serif';
     g.fillText('Sebuah permainan point-and-click oleh DzatAi', W / 2, 420);
     // Blinking start prompt.
-    var blink = 0.55 + Math.sin(G.time * 3) * 0.45;
+    var blink = 0.8 + Math.sin(G.time * 3) * 0.2;
     g.fillStyle = 'rgba(245,215,110,' + blink + ')';
     g.font = 'bold 26px Georgia, serif';
     g.fillText('— Klik untuk memulai —', W / 2, 500);
@@ -246,7 +246,7 @@
     g.fillStyle = '#f5d76e';
     g.font = '18px Georgia, serif';
     g.fillText(stats.join('  ·  '), W / 2, 420);
-    var blink = 0.55 + Math.sin(G.time * 3) * 0.45;
+    var blink = 0.8 + Math.sin(G.time * 3) * 0.2;
     g.fillStyle = 'rgba(245,215,110,' + blink + ')';
     g.font = 'bold 22px Georgia, serif';
     g.fillText('— Klik untuk bermain lagi —', W / 2, 490);

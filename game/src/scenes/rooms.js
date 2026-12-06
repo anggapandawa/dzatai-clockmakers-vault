@@ -528,8 +528,7 @@
       g.fillStyle = '#c9a227';
       g.font = 'bold 13px Georgia, serif';
       g.textAlign = 'center';
-      g.fillText('◀ RUANG', 111, 520);
-      g.fillText('KERJA', 111, 540);
+      g.fillText('◀ KERJA', 111, 530);
       // The great round vault door.
       var open = G.flags.vaultOpen;
       g.save();
