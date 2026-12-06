@@ -1,12 +1,16 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// The Clockmaker's Vault — a point-and-click adventure by DzatAi (@angga-ramadan).
+// You are Elias, a clockmaker's apprentice locked inside the master's vault at midnight.
+// Explore 3 rooms (the Workshop, the Gear Hall, the Vault Door), collect 4 items
+// (a brass key, a cogwheel, a vial of clock oil, and a winding crank), and solve
+// 3 chained puzzles — oil the rusted gears, fit the missing cogwheel, then wind
+// the great clock — to open the vault before the clock strikes one.
+// The game itself lives in game/ beside this file: plain static files a desktop
+// browser loads offline (game/index.html plus its scripts, procedural Canvas 2D
+// art, Web Audio sounds, no library and no network request). This program hands
+// it in: it copies game/ and screenshots/ from beside this file to /output and
+// writes /output/dossier.json, the summary the judge reads, with the vendored
+// make.fun library. Put your 3 or 4 PNG or JPEG screenshots in screenshots/
+// (the first by name is the cover) and run it.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -21,6 +25,15 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// ---- The Clockmaker's Vault: entry facts, used only for the build summary below ----
+const ENTRY = {
+  title: "The Clockmaker's Vault",
+  author: 'DzatAi (@angga-ramadan)',
+  rooms: 3,
+  items: 4,
+  puzzles: 3,
+} as const;
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
@@ -49,6 +62,17 @@ try {
   // grader keeps a run's output from you, so a local run (above) is where you read this before you submit.
   console.error(refusalReport(out, 'game', caps, err));
   process.exitCode = 1;
+}
+
+// ---- The Clockmaker's Vault: short build summary on stdout (read-only; never touches the output) ----
+if (!process.exitCode) {
+  const gameEntries = readdirSync(join(out, 'game'), { recursive: true });
+  const dossierBytes = lstatSync(join(out, 'dossier.json')).size;
+  console.log(
+    `${ENTRY.title} by ${ENTRY.author} — ${ENTRY.rooms} rooms, ${ENTRY.items} items, ` +
+      `${ENTRY.puzzles} chained puzzles — ${gameEntries.length} game entries copied, ` +
+      `dossier.json ${dossierBytes.toLocaleString('en-US')} bytes.`,
+  );
 }
 
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
