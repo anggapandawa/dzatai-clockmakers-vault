@@ -1,9 +1,12 @@
 // The Clockmaker's Vault — a point-and-click adventure by DzatAi (@angga-ramadan).
-// You are Elias, a clockmaker's apprentice locked inside the master's vault at midnight.
-// Explore 3 rooms (the Workshop, the Gear Hall, the Vault Door), collect 4 items
-// (a brass key, a cogwheel, a vial of clock oil, and a winding crank), and solve
-// 3 chained puzzles — oil the rusted gears, fit the missing cogwheel, then wind
-// the great clock — to open the vault before the clock strikes one.
+// You are Wren, apprentice to the Clockmaker. The Great Clock has stopped at
+// midnight and the vault that holds the city's time is locked. Restore the clock
+// before dawn. Explore 3 rooms — the Workshop, the Vault Room, the Clock Tower —
+// collect 4 items (a brass key, a note with the clue "3 — 7 — 12", a golden gear,
+// and a can of oil), and solve 3 chained puzzles: unlock the vault door with the
+// brass key, set the vault dials to 3-7-12, then oil the mechanism, fit the golden
+// gear, and pull the lever. Otto, the mechanical owl on the workbench, gives hints
+// and remembers what you have done.
 // The game itself lives in game/ beside this file: plain static files a desktop
 // browser loads offline (game/index.html plus its scripts, procedural Canvas 2D
 // art, Web Audio sounds, no library and no network request). This program hands
