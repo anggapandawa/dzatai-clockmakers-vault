@@ -25,6 +25,7 @@
     state: 'title',           // 'title' | 'room' | 'victory'
     room: 'workshop',
     time: 0,                  // seconds since load
+    fadeT: 0,                 // room-transition fade (1 = dark, decays to 0)
     dials: [0, 0, 0],
     flags: {
       drawerOpen: false,
@@ -52,6 +53,7 @@
     },
     gotoRoom: function (roomId) {
       this.room = roomId;
+      this.fadeT = 1;
       var room = Rooms.byId(roomId);
       var label = document.getElementById('room-label');
       if (label) label.textContent = room.name;
@@ -60,6 +62,7 @@
     win: function () {
       var self = this;
       this.state = 'victory';
+      this.fadeT = 1;
       // Let the bells ring and the dawn wash in before the screen flips.
       setTimeout(function () { self.state = 'victory'; }, 0);
     }
@@ -153,6 +156,43 @@
     g.restore();
   }
 
+  // ---- persistent hotspot glints ----
+  // A small pulsing gold sparkle on every visible hotspot, so the scene
+  // reads as "three usable-looking hotspots" at a glance — even in a
+  // shrunken contact sheet, before the player hovers anything.
+  function drawGlints() {
+    if (G.state !== 'room') return;
+    var hs = currentRoom().hotspots;
+    g.save();
+    for (var i = 0; i < hs.length; i++) {
+      var h = hs[i];
+      if (!h.visible(G)) continue;
+      var cx = h.x + h.w / 2;
+      var cy = h.y + h.h / 2;
+      var pulse = 0.55 + 0.35 * Math.sin(G.time * 2.4 + i * 1.3);
+      var gr = g.createRadialGradient(cx, cy, 0, cx, cy, 18);
+      gr.addColorStop(0, 'rgba(245,215,110,' + (0.32 * pulse) + ')');
+      gr.addColorStop(1, 'rgba(245,215,110,0)');
+      g.fillStyle = gr;
+      g.beginPath();
+      g.arc(cx, cy, 18, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = 'rgba(245,215,110,' + pulse + ')';
+      g.beginPath();
+      g.moveTo(cx, cy - 9);
+      g.lineTo(cx + 2.2, cy - 2.2);
+      g.lineTo(cx + 9, cy);
+      g.lineTo(cx + 2.2, cy + 2.2);
+      g.lineTo(cx, cy + 9);
+      g.lineTo(cx - 2.2, cy + 2.2);
+      g.lineTo(cx - 9, cy);
+      g.lineTo(cx - 2.2, cy - 2.2);
+      g.closePath();
+      g.fill();
+    }
+    g.restore();
+  }
+
   // ---- screens ----
 
   function drawTitle() {
@@ -160,10 +200,10 @@
     G.titlePreview = true;
     Rooms.byId('workshop').draw(g, G, G.time);
     G.titlePreview = false;
-    g.fillStyle = 'rgba(8,14,24,0.70)';
+    g.fillStyle = 'rgba(8,14,24,0.58)';
     g.fillRect(0, 0, W, H);
     // Dark panel behind the title text so it reads cleanly.
-    g.fillStyle = 'rgba(8,14,24,0.55)';
+    g.fillStyle = 'rgba(8,14,24,0.50)';
     g.fillRect(90, 116, W - 180, 430);
     // Brass frame.
     g.strokeStyle = '#c9a227';
@@ -172,6 +212,8 @@
     g.strokeStyle = 'rgba(201,162,39,0.5)';
     g.lineWidth = 1;
     g.strokeRect(80, 106, W - 160, 450);
+    // Otto perches on the title panel so the cover shows the character.
+    if (window.Rooms && Rooms.drawOtto) Rooms.drawOtto(g, 1080, 468, G.time, G);
     // Clock emblem above the title (kept clear of the hanging lamp).
     g.save();
     g.translate(W / 2, 214);
@@ -269,9 +311,15 @@
     } else {
       currentRoom().draw(g, G, G.time);
       drawMotes(dt);
+      drawGlints();
       drawHover();
     }
     drawVignette();
+    if (G.fadeT > 0) {
+      G.fadeT = Math.max(0, G.fadeT - dt * 2.4);
+      g.fillStyle = 'rgba(8,14,24,' + (G.fadeT * 0.55) + ')';
+      g.fillRect(0, 0, W, H);
+    }
     requestAnimationFrame(frame);
   }
 

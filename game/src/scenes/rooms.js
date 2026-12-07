@@ -274,7 +274,8 @@
     var f = G.flags;
     if (f.fixed) return 'Otto: "Dentang! Jam Besar berdetak lagi. Fajar milik kita, Wren."';
     if (f.gearInstalled) return 'Otto: "Rodanya terpasang! Sekarang tarik tuasnya — dan jangan berkedip."';
-    if (f.oiled) return 'Otto: "Karatnya lepas. Pasang Roda Gigi Emas itu, lalu tarik tuas."';
+    if (f.oiled) return 'Otto: "Karatnya lepas — dengar, rodanya berputar halus sekarang. Pasang Roda Gigi Emas itu, lalu tarik tuasnya."';
+    if (f.gearTaken && f.oilTaken) return 'Otto: "Kau membawa gigi dan minyaknya. Di Menara Jam, minyaki dulu roda yang berkarat, baru pasang giginya — urutannya penting!"';
     if (f.vaultOpen) return 'Otto: "Brankas terbuka! Bawa gigi dan minyaknya ke Menara Jam. Tangga di kanan."';
     if (f.vaultUnlocked) return 'Otto: "Pintu brankas terbuka. Kombinasinya ada di catatan: 3 — 7 — 12."';
     if (f.keyTaken) return 'Otto: "Kau dapat kuncinya. Pintu brankas di kanan itu menunggumu."';
@@ -340,14 +341,15 @@
         g.stroke();
         g.restore();
       }
-      // Otto on the bench, right of centre.
-      drawOtto(g, 880, 470, t, G);
+      // Otto on the bench, right of centre (hidden on the title preview:
+      // the title panel paints its own bright Otto instead).
+      if (!G.titlePreview) drawOtto(g, 880, 470, t, G);
       // Vault door, right wall.
       var unlocked = G.flags.vaultUnlocked;
       g.save();
-      g.fillStyle = vGrad(g, 1050, 330, 180, 290, unlocked ? '#3d3222' : '#241c10', '#120d06');
+      g.fillStyle = vGrad(g, 1050, 330, 180, 290, unlocked ? '#4a3d28' : '#332612', '#1a1206');
       g.fillRect(1050, 330, 180, 290);
-      g.strokeStyle = unlocked ? '#c9a227' : '#4a3416';
+      g.strokeStyle = unlocked ? '#e8b64c' : '#8a6d3b';
       g.lineWidth = 6;
       g.strokeRect(1050, 330, 180, 290);
       g.strokeStyle = 'rgba(201,162,39,0.5)';
@@ -362,7 +364,7 @@
         g.fill();
       }
       // Keyhole / wheel.
-      drawGear(g, 1140, 475, 34, 8, unlocked ? t * 0.5 : 0, unlocked ? '#e8b64c' : '#5d4520', '#2c2110');
+      drawGear(g, 1140, 475, 34, 8, unlocked ? t * 0.5 : 0, unlocked ? '#e8b64c' : '#7a5a30', '#2c2110');
       if (unlocked) {
         g.fillStyle = '#f5d76e';
         g.font = 'bold 15px Georgia, serif';
@@ -952,6 +954,7 @@
 
   var Rooms = {
     list: [workshop, vaultRoom, tower],
+    drawOtto: drawOtto,
 
     byId: function (id) {
       for (var i = 0; i < this.list.length; i++) {
